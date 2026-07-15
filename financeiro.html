@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro | Sistema de Manutenção - JulioMDI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>">
+      <script type="module" src="js/financeiro.js"></script><style>
+        .btn-voltar {
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            border: 1px solid var(--silver-light);
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .btn-voltar:hover {
+            background: linear-gradient(145deg, var(--silver-light), var(--silver-base));
+            color: white;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .kpi-financeiro {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-financeiro.receitas { border-left: 4px solid #66ff99; }
+        .kpi-financeiro.despesas { border-left: 4px solid #ff6666; }
+        .kpi-financeiro.lucro { border-left: 4px solid #66ccff; }
+        .kpi-financeiro.pendente { border-left: 4px solid #ffcc66; }
+        .kpi-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border: 1px solid var(--silver-light);
+        }
+        .kpi-icon i { font-size: 22px; color: var(--silver-highlight); }
+        .kpi-valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .card-financeiro {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .card-header-custom {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn-nova-transacao {
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            border: 1px solid var(--silver-light);
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .btn-nova-transacao:hover {
+            background: linear-gradient(145deg, var(--silver-light), var(--silver-base));
+            transform: translateY(-1px);
+        }
+        .transacao-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+        .transacao-item:hover {
+            background-color: var(--bg-secondary);
+        }
+        .transacao-info { flex: 1; }
+        .transacao-titulo {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+        .transacao-data {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .transacao-valor {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .transacao-valor.receita { color: #66ff99; }
+        .transacao-valor.despesa { color: #ff6666; }
+        .transacao-valor.pendente { color: #ffcc66; }
+        .badge-categoria {
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 8px;
+        }
+        .badge-servico { background-color: rgba(102, 255, 153, 0.2); color: #66ff99; border: 1px solid #66ff99; }
+        .badge-peca { background-color: rgba(102, 204, 255, 0.2); color: #66ccff; border: 1px solid #66ccff; }
+        .badge-outro { background-color: rgba(255, 204, 102, 0.2); color: #ffcc66; border: 1px solid #ffcc66; }
+        .filtro-periodo {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .filtro-periodo:focus {
+            outline: none;
+            border-color: var(--silver-light);
+            color: var(--text-primary);
+        }
+        .chart-container {
+            position: relative;
+            height: 250px;
+            padding: 10px;
+        }
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+        .modal-header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+        .form-control, .form-select {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--bg-primary);
+            border-color: var(--silver-light);
+            color: var(--text-primary);
+        }
+        .form-label {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="container-fluid py-3 bg-black-custom border-bottom border-gray">
+        <div class="container">
+            <a href="index.html" class="btn-voltar">
+                <i class="bi bi-arrow-left me-2"></i>Voltar para o Sistema
+            </a>
+            <h2 class="mt-3 mb-0 text-white">
+                <i class="bi bi-cash-coin me-2"></i>Controle Financeiro
+            </h2>
+        </div>
+    </div>
+
+    <div class="container py-4">
+
+        <!-- KPIs Financeiros -->
+        <div class="row g-3 mb-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="kpi-financeiro receitas">
+                    <div class="kpi-icon"><i class="bi bi-arrow-down-left"></i></div>
+                    <div class="kpi-valor" id="kpiReceitas">R$ 0,00</div>
+                    <div class="kpi-label">Receitas (Recebido)</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="kpi-financeiro despesas">
+                    <div class="kpi-icon"><i class="bi bi-arrow-up-right"></i></div>
+                    <div class="kpi-valor" id="kpiDespesas">R$ 0,00</div>
+                    <div class="kpi-label">Despesas (Custos)</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="kpi-financeiro lucro">
+                    <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+                    <div class="kpi-valor" id="kpiLucro">R$ 0,00</div>
+                    <div class="kpi-label">Lucro Líquido</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="kpi-financeiro pendente">
+                    <div class="kpi-icon"><i class="bi bi-clock"></i></div>
+                    <div class="kpi-valor" id="kpiPendente">R$ 0,00</div>
+                    <div class="kpi-label">A Receber</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros e Ações -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <div class="d-flex gap-2 align-items-center">
+                <label class="text-gray small mb-0">Período:</label>
+                <select class="filtro-periodo" id="filtroPeriodo" onchange="atualizarFinanceiro()">
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30" selected>Últimos 30 dias</option>
+                    <option value="90">Últimos 90 dias</option>
+                    <option value="365">Último ano</option>
+                    <option value="0">Todo o período</option>
+                </select>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-nova-transacao" data-bs-toggle="modal" data-bs-target="#modalNovaTransacao">
+                    <i class="bi bi-plus-lg me-2"></i>Nova Transação
+                </button>
+                <button class="btn btn-nova-transacao" onclick="exportarFinanceiro()">
+                    <i class="bi bi-download me-2"></i>Exportar
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- Coluna Esquerda: Transações e Gráficos -->
+            <div class="col-lg-8">
+
+                <!-- Gráfico de Fluxo de Caixa -->
+                <div class="card-financeiro">
+                    <div class="card-header-custom">
+                        <i class="bi bi-bar-chart me-2"></i>Fluxo de Caixa - Receitas vs Despesas
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartFluxoCaixa"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Categorias -->
+                <div class="card-financeiro">
+                    <div class="card-header-custom">
+                        <i class="bi bi-pie-chart me-2"></i>Distribuição por Categoria
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartCategorias"></canvas>
+                    </div>
+                </div>
+
+                <!-- Lista de Transações -->
+                <div class="card-financeiro">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-list-ul me-2"></i>Transações Recentes</span>
+                        <span class="text-gray small" id="totalTransacoes">0 transações</span>
+                    </div>
+                    <div id="listaTransacoes">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: OS Pendentes e Resumo -->
+            <div class="col-lg-4">
+
+                <!-- OS Pendentes de Pagamento -->
+                <div class="card-financeiro">
+                    <div class="card-header-custom">
+                        <i class="bi bi-exclamation-triangle me-2"></i>OS Pendentes
+                    </div>
+                    <div id="listaOSPendentes">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Resumo por Categoria -->
+                <div class="card-financeiro">
+                    <div class="card-header-custom">
+                        <i class="bi bi-diagram-3 me-2"></i>Resumo por Categoria
+                    </div>
+                    <div class="p-3" id="resumoCategorias">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Projeção -->
+                <div class="card-financeiro">
+                    <div class="card-header-custom">
+                        <i class="bi bi-calculator me-2"></i>Projeção Mensal
+                    </div>
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-gray">Média diária:</span>
+                            <span class="text-white" id="projecaoMedia">R$ 0,00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-gray">Projeção 30 dias:</span>
+                            <span class="text-white" id="projecao30dias">R$ 0,00</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-gray">Meta mensal:</span>
+                            <span class="text-white" id="projecaoMeta">R$ 5.000,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nova Transação -->
+    <div class="modal fade" id="modalNovaTransacao" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-white">
+                        <i class="bi bi-plus-circle me-2"></i>Nova Transação
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formNovaTransacao">
+                        <div class="mb-3">
+                            <label class="form-label">Tipo</label>
+                            <select class="form-select" id="transacaoTipo" required onchange="toggleCamposTransacao()">
+                                <option value="receita">Receita (Entrada)</option>
+                                <option value="despesa">Despesa (Saída)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Categoria</label>
+                            <select class="form-select" id="transacaoCategoria" required>
+                                <option value="servico">Serviço de Manutenção</option>
+                                <option value="peca">Venda de Peça</option>
+                                <option value="aluguel">Aluguel</option>
+                                <option value="energia">Energia Elétrica</option>
+                                <option value="internet">Internet</option>
+                                <option value="imposto">Impostos/Taxas</option>
+                                <option value="fornecedor">Fornecedor</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descrição</label>
+                            <input type="text" class="form-control" id="transacaoDescricao" placeholder="Ex: Conserto notebook Dell" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Valor (R$)</label>
+                            <input type="number" step="0.01" class="form-control" id="transacaoValor" placeholder="0,00" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Data</label>
+                            <input type="date" class="form-control" id="transacaoData" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="transacaoStatus" required>
+                                <option value="pago">Pago/Recebido</option>
+                                <option value="pendente">Pendente</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Observações</label>
+                            <textarea class="form-control" id="transacaoObs" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="salvarTransacao()">
+                        <i class="bi bi-check-lg me-2"></i>Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

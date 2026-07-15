@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordens de Serviço | Sistema de Manutenção - JulioMDI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/ordemservico.js"></script>
+       <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>"> <style>
+        .btn-voltar {
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            border: 1px solid var(--silver-light);
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .btn-voltar:hover {
+            background: linear-gradient(145deg, var(--silver-light), var(--silver-base));
+            color: white;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .stats-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stats-card .numero {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--silver-highlight);
+        }
+        .stats-card .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        .stats-card.faturamento .numero {
+            color: #66ff99;
+            font-size: 1.6rem;
+        }
+        .filter-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .filter-box:focus {
+            outline: none;
+            border-color: var(--silver-light);
+            box-shadow: 0 0 0 0.2rem rgba(110, 110, 110, 0.25);
+            color: var(--text-primary);
+        }
+        .filter-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .os-row:hover {
+            background-color: var(--bg-secondary);
+        }
+        .valor-os {
+            font-weight: 700;
+            color: #66ff99;
+        }
+        .badge-os-id {
+            background-color: var(--silver-dark);
+            color: var(--silver-highlight);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+        .empty-state i {
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+        /* Estilos de Impressão */
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: white;
+                color: black;
+            }
+        }
+        .print-only { display: none; }
+        @media print {
+            .print-only { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header com Botão Voltar -->
+    <div class="container-fluid py-3 bg-black-custom border-bottom border-gray">
+        <div class="container">
+            <a href="index.html" class="btn-voltar">
+                <i class="bi bi-arrow-left me-2"></i>Voltar para o Sistema
+            </a>
+            <h2 class="mt-3 mb-0 text-white">
+                <i class="bi bi-clipboard-data me-2"></i>Gestão de Ordens de Serviço
+            </h2>
+        </div>
+    </div>
+
+    <div class="container py-4">
+
+        <!-- Cards de Estatísticas -->
+        <div class="row mb-4">
+            <div class="col-md-2 col-sm-4 mb-3">
+                <div class="stats-card">
+                    <div class="numero" id="statTotal">0</div>
+                    <div class="label">Total de OS</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 mb-3">
+                <div class="stats-card">
+                    <div class="numero" id="statAbertas">0</div>
+                    <div class="label">Em Aberto</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 mb-3">
+                <div class="stats-card">
+                    <div class="numero" id="statReparo">0</div>
+                    <div class="label">Em Reparo</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 mb-3">
+                <div class="stats-card">
+                    <div class="numero" id="statConcluidas">0</div>
+                    <div class="label">Concluídas</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 mb-3">
+                <div class="stats-card faturamento">
+                    <div class="numero" id="statFaturamento">R$ 0</div>
+                    <div class="label">Faturamento</div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-4 mb-3">
+                <div class="stats-card">
+                    <div class="numero" id="statTicketMedio">R$ 0</div>
+                    <div class="label">Ticket Médio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros Avançados -->
+        <div class="card bg-dark-custom border-gray mb-4">
+            <div class="card-header bg-black-custom border-gray">
+                <h6 class="mb-0 text-white">
+                    <i class="bi bi-funnel me-2"></i>Filtros Avançados
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-md-3">
+                        <label class="filter-label">Buscar</label>
+                        <input type="text" class="filter-box w-100" id="filtroBusca" placeholder="Cliente, modelo, defeito..." oninput="aplicarFiltros()">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="filter-label">Status</label>
+                        <select class="filter-box w-100" id="filtroStatus" onchange="aplicarFiltros()">
+                            <option value="">Todos</option>
+                            <option value="Aguardando">Aguardando</option>
+                            <option value="Em Reparo">Em Reparo</option>
+                            <option value="Aguardando Peça">Aguardando Peça</option>
+                            <option value="Concluído">Concluído</option>
+                            <option value="Entregue">Entregue</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="filter-label">Equipamento</label>
+                        <select class="filter-box w-100" id="filtroTipo" onchange="aplicarFiltros()">
+                            <option value="">Todos</option>
+                            <option value="Notebook">Notebook</option>
+                            <option value="Computador">Computador</option>
+                            <option value="Impressora">Impressora</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="filter-label">Data Início</label>
+                        <input type="date" class="filter-box w-100" id="filtroDataInicio" onchange="aplicarFiltros()">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="filter-label">Data Fim</label>
+                        <input type="date" class="filter-box w-100" id="filtroDataFim" onchange="aplicarFiltros()">
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <button class="btn btn-sm w-100" style="background-color: var(--silver-dark); color: white; border: 1px solid var(--silver-light);" onclick="limparFiltros()" title="Limpar filtros">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-2 small text-gray" id="infoFiltros">
+                    Mostrando todas as OS
+                </div>
+            </div>
+        </div>
+
+        <!-- Botões de Ação + Tabela -->
+        <div class="card bg-dark-custom border-gray">
+            <div class="card-header bg-black-custom border-gray d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h6 class="mb-0 text-white">
+                    <i class="bi bi-list-check me-2"></i>Ordens de Serviço
+                    <span class="badge-os-id ms-2" id="contadorResultados">0</span>
+                </h6>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm" style="background-color: var(--silver-base); color: white; border: 1px solid var(--silver-light);" onclick="exportarOS()">
+                        <i class="bi bi-file-earmark-spreadsheet me-1"></i>Exportar
+                    </button>
+                    <button class="btn btn-sm" style="background-color: var(--silver-base); color: white; border: 1px solid var(--silver-light);" onclick="window.print()">
+                        <i class="bi bi-printer me-1"></i>Imprimir Lista
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Equipamento</th>
+                                <th>Defeito</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaOSCompleta">
+                            <!-- OS carregadas via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- MODAL: Visualizar OS Completa -->
+<div class="modal fade" id="modalVerOS" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark-custom border-gray">
+            <div class="modal-header bg-black-custom border-gray">
+                <h5 class="modal-title text-white">
+                    <i class="bi bi-file-earmark-text me-2"></i>Detalhes da OS
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="printArea">
+                <div class="print-only text-center mb-4">
+                    <h3>SISTEMA DE MANUTENÇÃO | JulioMDI</h3>
+                    <p>Ordem de Serviço</p>
+                    <hr>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="filter-label">Número da OS</label>
+                        <div class="badge-os-id" id="viewOSId">-</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="filter-label">Data de Entrada</label>
+                        <div class="text-white" id="viewDataEntrada">-</div>
+                    </div>
+                </div>
+                <hr style="border-color: var(--border-color);">
+                <h6 class="text-gray mb-2">DADOS DO CLIENTE</h6>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="filter-label">Nome</label>
+                        <div class="text-white" id="viewClienteNome">-</div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="filter-label">Telefone</label>
+                        <div class="text-white" id="viewClienteTel">-</div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="filter-label">E-mail</label>
+                        <div class="text-white" id="viewClienteEmail">-</div>
+                    </div>
+                </div>
+                <hr style="border-color: var(--border-color);">
+                <h6 class="text-gray mb-2">EQUIPAMENTO</h6>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="filter-label">Tipo</label>
+                        <div class="text-white" id="viewTipo">-</div>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="filter-label">Marca/Modelo</label>
+                        <div class="text-white" id="viewModelo">-</div>
+                    </div>
+                </div>
+                <hr style="border-color: var(--border-color);">
+                <h6 class="text-gray mb-2">SERVIÇO</h6>
+                <div class="mb-3">
+                    <label class="filter-label">Defeito Relatado</label>
+                    <div class="text-white p-2 rounded" style="background-color: var(--bg-secondary);" id="viewDefeito">-</div>
+                </div>
+                <div class="mb-3">
+                    <label class="filter-label">Diagnóstico Técnico</label>
+                    <div class="text-white p-2 rounded" style="background-color: var(--bg-secondary);" id="viewDiagnostico">-</div>
+                </div>
+                <hr style="border-color: var(--border-color);">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="filter-label">Status Atual</label>
+                        <div id="viewStatus">-</div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <label class="filter-label">Valor do Serviço</label>
+                        <div class="valor-os fs-4" id="viewValor">R$ 0,00</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-gray">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-sm" style="background-color: #217346; color: white; border: none;" onclick="exportarOSExcel()">
+                    <i class="bi bi-file-earmark-excel me-1"></i>Excel
+                </button>
+                <button type="button" class="btn btn-sm" style="background-color: #dc2626; color: white; border: none;" onclick="exportarOSPDF()">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>PDF
+                </button>
+                <button type="button" class="btn btn-sm" style="background-color: var(--silver-base); color: white; border: 1px solid var(--silver-light);" onclick="imprimirOS()">
+                    <i class="bi bi-printer me-1"></i>Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- MODAL: Editar OS -->
+    <div class="modal fade" id="modalEditarOS" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark-custom border-gray">
+                <div class="modal-header bg-black-custom border-gray">
+                    <h5 class="modal-title text-white">
+                        <i class="bi bi-pencil-square me-2"></i>Editar Ordem de Serviço
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editOSId">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-gray">Cliente</label>
+                            <select class="form-control" id="editSelectClienteOS" required></select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label text-gray">Equipamento</label>
+                            <select class="form-control" id="editTipoEquipamento" required>
+                                <option value="Notebook">Notebook</option>
+                                <option value="Computador">Computador</option>
+                                <option value="Impressora">Impressora</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label text-gray">Status</label>
+                            <select class="form-control" id="editStatusOS">
+                                <option value="Aguardando">Aguardando</option>
+                                <option value="Em Reparo">Em Reparo</option>
+                                <option value="Aguardando Peça">Aguardando Peça</option>
+                                <option value="Concluído">Concluído</option>
+                                <option value="Entregue">Entregue</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-gray">Marca/Modelo</label>
+                            <input type="text" class="form-control" id="editModeloEquipamento" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-gray">Valor (R$)</label>
+                            <input type="number" step="0.01" class="form-control" id="editValorOS">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Defeito Relatado</label>
+                        <textarea class="form-control" id="editDefeitoEquipamento" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Diagnóstico Técnico</label>
+                        <textarea class="form-control" id="editDiagnosticoOS" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-gray">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="salvarEdicaoOS()">
+                        <i class="bi bi-check-lg me-2"></i>Salvar Alterações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script específico da página -->
+
+</body>
+</html>

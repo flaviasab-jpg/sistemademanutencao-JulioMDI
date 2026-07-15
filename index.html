@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Manutenção | JulioMDI</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-dark bg-black-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold fs-4" href="#">
+            <i class="bi bi-tools me-2"></i>SISTEMA DE MANUTENÇÃO | JulioMDI
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <!-- Menu Principal -->
+                <li class="nav-item me-2">
+                    <a class="nav-link" href="clientes.html">
+                        <i class="bi bi-people me-1"></i>Clientes
+                    </a>
+                </li>
+                <li class="nav-item me-2">
+                    <a class="nav-link" href="ordemservico.html">
+                        <i class="bi bi-clipboard-data me-1"></i>Ordens de Serviço
+                    </a>
+                </li>
+                <li class="nav-item me-2">
+                    <a class="nav-link" href="relatorios.html">
+                        <i class="bi bi-graph-up-arrow me-1"></i>Relatórios
+                    </a>
+                </li>
+                <li class="nav-item me-2">
+                    <a class="nav-link" href="financeiro.html">
+                        <i class="bi bi-cash-coin me-1"></i>Financeiro
+                    </a>
+                </li>
+
+                <!-- ÍCONE DE USUÁRIO COM DROPDOWN -->
+          <li class="nav-item dropdown ms-3" id="userNavbar" style="display: none;">
+    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="user-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end dropdown-dark">
+        <li class="dropdown-header text-gray small">
+            <i class="bi bi-person-circle" style="font-size: 1.2rem;"></i>
+            <span id="userEmailDropdown">usuario@email.com</span>
+        </li>
+        <li><hr class="dropdown-divider border-gray"></li>
+        <li>
+            <a class="dropdown-item" href="backup.html">
+                <i class="bi bi-database"></i>Backup
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="checklist.html" target="_blank">
+                <i class="bi bi-clipboard-check"></i>Checklist de Ideias
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="configuracoes.html">
+                <i class="bi bi-gear"></i>Configurações
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="ajuda.html">
+                <i class="bi bi-question-circle"></i>Ajuda / FAQ
+            </a>
+        </li>
+        <li><hr class="dropdown-divider border-gray"></li>
+        <li>
+            <a class="dropdown-item text-danger" href="#" onclick="fazerLogout()">
+                <i class="bi bi-box-arrow-right"></i>Sair do Sistema
+            </a>
+        </li>
+    </ul>
+</li>
+
+                <!-- Botão Login (quando não autenticado) -->
+                <li class="nav-item" id="btnLoginNav" style="display: none;">
+                    <a class="btn btn-sm btn-primary-custom" href="login.html">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Entrar
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Alerta de OS Pendentes -->
+    <div id="alertaOSPendentes" class="container-fluid py-2" style="display: none;">
+        <div class="alert alert-danger m-0 d-flex justify-content-between align-items-center flex-wrap"
+             style="background-color: rgba(255, 102, 102, 0.1); border: 1px solid #ff6666; border-left: 4px solid #ff6666; color: #ff6666;">
+            <div>
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Atenção!</strong> Você tem <span id="qtdOSPendentes">0</span> OS pendente(s) há mais de 7 dias.
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger" onclick="verOSPendentes()">
+                <i class="bi bi-eye me-1"></i>Ver OS Pendentes
+            </button>
+        </div>
+    </div>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Coluna da Esquerda - Clientes -->
+            <div class="col-lg-4 mb-4" id="clientes">
+                <div class="card bg-dark-custom border-gray h-100">
+                    <div class="card-header bg-black-custom border-gray">
+                        <h5 class="mb-0 text-white">
+                            <i class="bi bi-person-plus me-2"></i>Novo Cliente
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCliente" onsubmit="event.preventDefault(); salvarCliente();">
+                            <div class="mb-3">
+                                <label class="form-label text-gray">Nome Completo</label>
+                                <input type="text" class="form-control bg-dark text-white border-gray" id="nomeCliente" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-gray">Telefone / WhatsApp</label>
+                                <input type="text" class="form-control bg-dark text-white border-gray" id="telefoneCliente" required placeholder="Ex: 11999998888">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-gray">E-mail</label>
+                                <input type="email" class="form-control bg-dark text-white border-gray" id="emailCliente">
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">
+                                <i class="bi bi-check-lg me-2"></i>Cadastrar Cliente
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Clientes -->
+                <div class="card bg-dark-custom border-gray mt-4">
+                    <div class="card-header bg-black-custom border-gray">
+                        <h6 class="mb-0 text-white">
+                            <i class="bi bi-list-ul me-2"></i>Clientes Cadastrados
+                        </h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover mb-0" id="tabelaClientes">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Telefone</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Clientes serão carregados aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna da Direita - Ordens de Serviço -->
+            <div class="col-lg-8" id="os">
+                <div class="card bg-dark-custom border-gray">
+                    <div class="card-header bg-black-custom border-gray d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 text-white">
+                            <i class="bi bi-clipboard-plus me-2"></i>Nova Ordem de Serviço
+                        </h5>
+                        <span class="badge bg-primary-custom" id="totalOS">0 OS Abertas</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="formOS" onsubmit="event.preventDefault(); salvarOS();">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-gray">Cliente</label>
+                                    <select class="form-select bg-dark text-white border-gray" id="selectClienteOS" required>
+                                        <option value="">Selecione...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label text-gray">Equipamento</label>
+                                    <select class="form-select bg-dark text-white border-gray" id="tipoEquipamento" required>
+                                        <option value="Notebook">Notebook</option>
+                                        <option value="Computador">Computador</option>
+                                        <option value="Impressora">Impressora</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label text-gray">Status</label>
+                                    <select class="form-select bg-dark text-white border-gray" id="statusOS">
+                                        <option value="Aguardando">Aguardando</option>
+                                        <option value="Em Reparo">Em Reparo</option>
+                                        <option value="Aguardando Peça">Aguardando Peça</option>
+                                        <option value="Concluído">Concluído</option>
+                                        <option value="Entregue">Entregue</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-gray">Marca/Modelo</label>
+                                    <input type="text" class="form-control bg-dark text-white border-gray" id="modeloEquipamento" placeholder="Ex: Dell Inspiron 15" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-gray">Valor (R$)</label>
+                                    <input type="number" step="0.01" class="form-control bg-dark text-white border-gray" id="valorOS" placeholder="0,00">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-gray">Defeito Relatado</label>
+                                <textarea class="form-control bg-dark text-white border-gray" id="defeitoEquipamento" rows="2" placeholder="Descreva o problema..." required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-gray">Diagnóstico Técnico</label>
+                                <textarea class="form-control bg-dark text-white border-gray" id="diagnosticoOS" rows="2" placeholder="Laudo técnico (opcional)"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success-custom w-100">
+                                <i class="bi bi-plus-circle me-2"></i>Abrir Ordem de Serviço
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de OS -->
+                <div class="card bg-dark-custom border-gray mt-4">
+                    <div class="card-header bg-black-custom border-gray">
+                        <h6 class="mb-0 text-white">
+                            <i class="bi bi-clock-history me-2"></i>Ordens Recentes
+                        </h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover mb-0" id="tabelaOS">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Cliente</th>
+                                        <th>Equipamento</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- OS serão carregadas aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Editar Cliente -->
+    <div class="modal fade" id="modalEditarCliente" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark-custom border-gray">
+                <div class="modal-header bg-black-custom border-gray">
+                    <h5 class="modal-title text-white">
+                        <i class="bi bi-person-gear me-2"></i>Editar Cliente
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editClienteId">
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Nome Completo</label>
+                        <input type="text" class="form-control bg-dark text-white border-gray" id="editNomeCliente" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Telefone / WhatsApp</label>
+                        <input type="text" class="form-control bg-dark text-white border-gray" id="editTelefoneCliente" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">E-mail</label>
+                        <input type="email" class="form-control bg-dark text-white border-gray" id="editEmailCliente">
+                    </div>
+                </div>
+                <div class="modal-footer border-gray">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="salvarEdicaoCliente()">
+                        <i class="bi bi-check-lg me-2"></i>Salvar Alterações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Editar OS -->
+    <div class="modal fade" id="modalEditarOS" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark-custom border-gray">
+                <div class="modal-header bg-black-custom border-gray">
+                    <h5 class="modal-title text-white">
+                        <i class="bi bi-clipboard-data me-2"></i>Editar Ordem de Serviço
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editOSId">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-gray">Cliente</label>
+                            <select class="form-select bg-dark text-white border-gray" id="editSelectClienteOS" required>
+                                <option value="">Selecione...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label text-gray">Equipamento</label>
+                            <select class="form-select bg-dark text-white border-gray" id="editTipoEquipamento" required>
+                                <option value="Notebook">Notebook</option>
+                                <option value="Computador">Computador</option>
+                                <option value="Impressora">Impressora</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label text-gray">Status</label>
+                            <select class="form-select bg-dark text-white border-gray" id="editStatusOS">
+                                <option value="Aguardando">Aguardando</option>
+                                <option value="Em Reparo">Em Reparo</option>
+                                <option value="Aguardando Peça">Aguardando Peça</option>
+                                <option value="Concluído">Concluído</option>
+                                <option value="Entregue">Entregue</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-gray">Marca/Modelo</label>
+                            <input type="text" class="form-control bg-dark text-white border-gray" id="editModeloEquipamento" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-gray">Valor (R$)</label>
+                            <input type="number" step="0.01" class="form-control bg-dark text-white border-gray" id="editValorOS">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Defeito Relatado</label>
+                        <textarea class="form-control bg-dark text-white border-gray" id="editDefeitoEquipamento" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Diagnóstico Técnico</label>
+                        <textarea class="form-control bg-dark text-white border-gray" id="editDiagnosticoOS" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-gray">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="salvarEdicaoOS()">
+                        <i class="bi bi-check-lg me-2"></i>Salvar Alterações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Pagamento -->
+    <div class="modal fade" id="modalPagamento" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark-custom border-gray">
+                <div class="modal-header bg-black-custom border-gray">
+                    <h5 class="modal-title text-white">
+                        <i class="bi bi-credit-card me-2"></i>Informações de Pagamento
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Chave PIX</label>
+                        <input type="text" class="form-control bg-dark text-white border-gray" id="chavePIX" value="seu@email.com" placeholder="E-mail, CPF ou Telefone">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Banco (para transferência)</label>
+                        <input type="text" class="form-control bg-dark text-white border-gray" id="bancoInfo" value="Banco do Brasil - Ag: 1234 - CC: 56789-0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-gray">Observações Adicionais</label>
+                        <textarea class="form-control bg-dark text-white border-gray" id="obsPagamento" rows="2" placeholder="Ex: Prazo de 3 dias para pagamento"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-gray">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success-custom" onclick="enviarPagamentoWhatsApp()">
+                        <i class="bi bi-whatsapp me-2"></i>Enviar via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript do Sistema (CAMINHO CORRIGIDO) -->
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

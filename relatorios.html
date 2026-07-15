@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios & Dashboard | Sistema de Manutenção - JulioMDI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/relatorios.js"></script>
+       <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>">
+       <style>
+        .btn-voltar {
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            border: 1px solid var(--silver-light);
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .btn-voltar:hover {
+            background: linear-gradient(145deg, var(--silver-light), var(--silver-base));
+            color: white;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .kpi-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--silver-light), var(--silver-dark));
+        }
+        .kpi-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border: 1px solid var(--silver-light);
+        }
+        .kpi-icon i {
+            font-size: 22px;
+            color: var(--silver-highlight);
+        }
+        .kpi-valor {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .kpi-variacao {
+            font-size: 0.75rem;
+            margin-top: 8px;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .kpi-variacao.positivo {
+            background-color: rgba(102, 255, 153, 0.1);
+            color: #66ff99;
+            border: 1px solid #66ff99;
+        }
+        .kpi-variacao.negativo {
+            background-color: rgba(255, 102, 102, 0.1);
+            color: #ff6666;
+            border: 1px solid #ff6666;
+        }
+        .chart-container {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .chart-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .chart-wrapper {
+            position: relative;
+            height: 280px;
+        }
+        .chart-wrapper-small {
+            position: relative;
+            height: 220px;
+        }
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+        .ranking-item:hover {
+            background-color: #252525;
+            border-color: var(--silver-light);
+        }
+        .ranking-pos {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            margin-right: 12px;
+            border: 1px solid var(--silver-light);
+        }
+        .ranking-pos.top1 { background: linear-gradient(145deg, #ffd700, #b8860b); border-color: #ffd700; }
+        .ranking-pos.top2 { background: linear-gradient(145deg, #c0c0c0, #808080); border-color: #c0c0c0; }
+        .ranking-pos.top3 { background: linear-gradient(145deg, #cd7f32, #8b4513); border-color: #cd7f32; }
+        .ranking-nome {
+            flex: 1;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .ranking-valor {
+            font-weight: 700;
+            color: var(--silver-highlight);
+            font-size: 0.9rem;
+        }
+        .ranking-barra {
+            height: 4px;
+            background: linear-gradient(90deg, var(--silver-light), var(--silver-dark));
+            border-radius: 2px;
+            margin-top: 5px;
+        }
+        .dica-social {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--silver-light);
+            transition: all 0.3s;
+        }
+        .dica-social:hover {
+            border-left-color: var(--silver-highlight);
+            transform: translateX(3px);
+        }
+        .dica-social .dica-tipo {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--silver-light);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .dica-social .dica-titulo {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .dica-social .dica-texto {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .dica-social .dica-hashtags {
+            font-size: 0.8rem;
+            color: var(--silver-light);
+            font-style: italic;
+        }
+        .dica-social .dica-hashtags i {
+            margin-right: 5px;
+        }
+        .btn-copiar-dica {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 3px;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+        .btn-copiar-dica:hover {
+            border-color: var(--silver-light);
+            color: var(--text-primary);
+        }
+        .periodo-selector {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .periodo-selector:focus {
+            outline: none;
+            border-color: var(--silver-light);
+            color: var(--text-primary);
+        }
+        .empty-chart {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+        .empty-chart i {
+            font-size: 3rem;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            .kpi-valor { font-size: 1.5rem; }
+            .chart-wrapper { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="container-fluid py-3 bg-black-custom border-bottom border-gray">
+        <div class="container">
+            <a href="index.html" class="btn-voltar">
+                <i class="bi bi-arrow-left me-2"></i>Voltar para o Sistema
+            </a>
+            <h2 class="mt-3 mb-0 text-white">
+                <i class="bi bi-graph-up-arrow me-2"></i>Relatórios & Dashboard
+            </h2>
+        </div>
+    </div>
+
+    <div class="container py-4">
+
+        <!-- Seletor de Período -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <div>
+                <h5 class="text-white mb-1">Visão Geral do Negócio</h5>
+                <p class="text-gray small mb-0">Métricas e insights para crescer nas redes sociais</p>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                <label class="text-gray small mb-0">Período:</label>
+                <select class="periodo-selector" id="periodoFiltro" onchange="atualizarDashboard()">
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30" selected>Últimos 30 dias</option>
+                    <option value="90">Últimos 90 dias</option>
+                    <option value="365">Último ano</option>
+                    <option value="0">Todo o período</option>
+                </select>
+                <button class="btn btn-sm" style="background-color: var(--silver-base); color: white; border: 1px solid var(--silver-light);" onclick="exportarRelatorio()">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>Exportar
+                </button>
+            </div>
+        </div>
+
+        <!-- KPIs Principais -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="bi bi-clipboard-data"></i></div>
+                    <div class="kpi-valor" id="kpiTotalOS">0</div>
+                    <div class="kpi-label">Total de OS</div>
+                    <div class="kpi-variacao positivo" id="kpiVariacaoOS">
+                        <i class="bi bi-arrow-up"></i> <span>0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="bi bi-cash-coin"></i></div>
+                    <div class="kpi-valor" id="kpiFaturamento">R$ 0</div>
+                    <div class="kpi-label">Faturamento</div>
+                    <div class="kpi-variacao positivo" id="kpiVariacaoFat">
+                        <i class="bi bi-arrow-up"></i> <span>0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="bi bi-people"></i></div>
+                    <div class="kpi-valor" id="kpiClientes">0</div>
+                    <div class="kpi-label">Clientes Atendidos</div>
+                    <div class="kpi-variacao positivo" id="kpiVariacaoCli">
+                        <i class="bi bi-arrow-up"></i> <span>0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="bi bi-speedometer2"></i></div>
+                    <div class="kpi-valor" id="kpiTicketMedio">R$ 0</div>
+                    <div class="kpi-label">Ticket Médio</div>
+                    <div class="kpi-variacao positivo" id="kpiVariacaoTicket">
+                        <i class="bi bi-arrow-up"></i> <span>0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos Linha 1 -->
+        <div class="row g-3 mb-3">
+            <div class="col-lg-8">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title"><i class="bi bi-bar-chart me-2"></i>Faturamento por Período</div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chartFaturamento"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title"><i class="bi bi-pie-chart me-2"></i>Status das OS</div>
+                    </div>
+                    <div class="chart-wrapper-small">
+                        <canvas id="chartStatus"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos Linha 2 -->
+        <div class="row g-3 mb-3">
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title"><i class="bi bi-laptop me-2"></i>Tipos de Equipamento</div>
+                    </div>
+                    <div class="chart-wrapper-small">
+                        <canvas id="chartTipoEquip"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title"><i class="bi bi-trophy me-2"></i>Marcas Mais Atendidas</div>
+                    </div>
+                    <div id="rankingMarcas">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title"><i class="bi bi-exclamation-triangle me-2"></i>Defeitos Mais Comuns</div>
+                    </div>
+                    <div id="rankingDefeitos">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção: Dicas para Redes Sociais -->
+        <div class="chart-container mt-4">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <i class="bi bi-instagram me-2"></i>Dicas para Redes Sociais
+                </div>
+                <span class="text-gray small">Sugestões automáticas baseadas nos seus dados</span>
+            </div>
+            <p class="text-gray small mb-3">
+                Use essas ideias para criar posts no Instagram, Facebook, WhatsApp Status e TikTok.
+                Posts com dados reais geram mais credibilidade e engajamento!
+            </p>
+            <div id="dicasContainer">
+                <!-- Dicas geradas via JS -->
+            </div>
+        </div>
+
+        <!-- Tabela Resumo -->
+        <div class="chart-container mt-3">
+            <div class="chart-header">
+                <div class="chart-title"><i class="bi bi-table me-2"></i>Resumo Detalhado</div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Período Anterior</th>
+                            <th>Período Atual</th>
+                            <th>Variação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaResumo">
+                        <!-- Preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

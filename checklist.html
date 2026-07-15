@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Testes - JulioMDI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- CAMINHO CORRIGIDO -->
+  <link rel="stylesheet" href="css/style.css">
+     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>">
+     <style>
+    .header-checklist {
+      background: linear-gradient(135deg, #141414 0%, #0a0a0a 100%);
+      color: white;
+      padding: 2rem 0;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .btn-voltar {
+        background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+        border: 1px solid var(--silver-light);
+        color: white;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 4px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s;
+    }
+    .btn-voltar:hover {
+        background: linear-gradient(145deg, var(--silver-light), var(--silver-base));
+        color: white;
+        transform: translateY(-1px);
+        text-decoration: none;
+    }
+    .card-checklist {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .card-header-custom {
+      background-color: var(--bg-secondary);
+      border-bottom: 2px solid var(--silver-light);
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 1rem 1.25rem;
+      border-radius: 8px 8px 0 0 !important;
+    }
+    .texto-resultado {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-top: 0.25rem;
+      border-left: 3px solid var(--silver-light);
+    }
+    .ideias-box {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 2px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 150px;
+    }
+    .ideias-box:focus {
+      border-color: var(--silver-light);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    .badge-novo {
+      background-color: var(--silver-light);
+      color: black;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-checklist">
+    <div class="container">
+      <div class="mb-4">
+        <a href="index.html" class="btn-voltar">
+          <i class="bi bi-arrow-left me-2"></i>Voltar para o Sistema
+        </a>
+      </div>
+      <h1 class="fw-bold mb-2"><i class="bi bi-clipboard-check me-2"></i>Checklist de Testes</h1>
+      <p class="mb-3 opacity-75">Sistema de Manutenção | JulioMDI — Validação Completa do Sistema</p>
+
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="d-flex justify-content-between text-white mb-1 small">
+            <span>Progresso dos Testes</span>
+            <span id="progresso-texto">0%</span>
+          </div>
+          <div class="progress" style="background-color: #2a2a2a; border: 1px solid var(--border-color); height: 25px; border-radius: 12px;">
+            <div id="barra-progresso" class="progress-bar" role="progressbar" style="width: 0%; background-color: var(--silver-base); border-radius: 12px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pb-5">
+    <div class="row">
+      <div class="col-lg-8">
+
+        <!-- 1. Autenticação -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-shield-lock me-2"></i> 1. Módulo de Autenticação e Segurança
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="auth1">
+              <label class="form-check-label" for="auth1"><strong>Login Bem-sucedido:</strong> Acessar com e-mail e senha do proprietário.</label>
+              <div class="texto-resultado">Deve redirecionar para o <code>index.html</code> e mostrar o e-mail no topo.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="auth2">
+              <label class="form-check-label" for="auth2"><strong>Login Falho:</strong> Tentar logar com senha errada.</label>
+              <div class="texto-resultado">Deve exibir notificação de erro e não entrar.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="auth3">
+              <label class="form-check-label" for="auth3"><strong>Recuperação de Senha:</strong> Clicar em "Esqueceu a senha?" e enviar e-mail.</label>
+              <div class="texto-resultado">Deve chegar um e-mail do Supabase com o link de recuperação.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="auth4">
+              <label class="form-check-label" for="auth4"><strong>Proteção de Rota:</strong> Tentar acessar <code>index.html</code> direto sem logar.</label>
+              <div class="texto-resultado">O sistema deve redirecionar automaticamente para <code>login.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="auth5">
+              <label class="form-check-label" for="auth5"><strong>Logout:</strong> Clicar no botão "Sair".</label>
+              <div class="texto-resultado">Deve encerrar a sessão e voltar para a tela de login.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Clientes -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-people me-2"></i> 2. Módulo de Clientes
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="cli1">
+              <label class="form-check-label" for="cli1"><strong>Cadastro Rápido (Home):</strong> Preencher Nome, Telefone e E-mail e salvar.</label>
+              <div class="texto-resultado">Deve limpar os campos, mostrar notificação e o cliente aparecer na tabela.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="cli2">
+              <label class="form-check-label" for="cli2"><strong>Página Dedicada de Clientes:</strong> Clicar em "Clientes" no menu.</label>
+              <div class="texto-resultado">Deve abrir <code>clientes.html</code> com estatísticas, busca e tabela completa.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="cli3">
+              <label class="form-check-label" for="cli3"><strong>Busca em Tempo Real:</strong> Digitar nome/telefone na página de clientes.</label>
+              <div class="texto-resultado">A tabela deve filtrar instantaneamente conforme digita.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="cli4">
+              <label class="form-check-label" for="cli4"><strong>Histórico de OS:</strong> Clicar no ícone de relógio de um cliente.</label>
+              <div class="texto-resultado">Modal deve abrir mostrando todas as OS daquele cliente com status e valores.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="cli5">
+              <label class="form-check-label" for="cli5"><strong>Exportar Clientes:</strong> Clicar em "Exportar".</label>
+              <div class="texto-resultado">Deve baixar um arquivo CSV com todos os clientes.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Ordens de Serviço -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-clipboard-data me-2"></i> 3. Módulo de Ordens de Serviço
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os1">
+              <label class="form-check-label" for="os1"><strong>Abertura de OS (Home):</strong> Selecionar cliente, equipamento, valor e defeito.</label>
+              <div class="texto-resultado">Salvar com sucesso, limpar formulário e a OS aparecer no topo da tabela.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os2">
+              <label class="form-check-label" for="os2"><strong>Página Dedicada de OS:</strong> Clicar em "Ordens de Serviço" no menu.</label>
+              <div class="texto-resultado">Deve abrir <code>ordemservico.html</code> com estatísticas e filtros avançados.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os3">
+              <label class="form-check-label" for="os3"><strong>Filtros Avançados:</strong> Testar filtros por status, tipo, período e busca textual.</label>
+              <div class="texto-resultado">Todos os filtros devem funcionar em conjunto (lógica AND).</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os4">
+              <label class="form-check-label" for="os4"><strong>Ver Detalhes:</strong> Clicar no ícone de olho de uma OS.</label>
+              <div class="texto-resultado">Modal deve abrir com todos os dados formatados.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os5">
+              <label class="form-check-label" for="os5"><strong>Exportar OS para Excel:</strong> Dentro do modal de detalhes, clicar em "Excel".</label>
+              <div class="texto-resultado">Deve baixar arquivo CSV com dados da OS.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os6">
+              <label class="form-check-label" for="os6"><strong>Exportar OS para PDF:</strong> Dentro do modal de detalhes, clicar em "PDF".</label>
+              <div class="texto-resultado">Deve abrir janela de impressão com layout profissional de OS.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os7">
+              <label class="form-check-label" for="os7"><strong>Editar OS:</strong> Clicar no lápis e alterar status/valor/diagnóstico.</label>
+              <div class="texto-resultado">Alterações devem ser salvas e refletidas na tabela.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="os8">
+              <label class="form-check-label" for="os8"><strong>Excluir OS:</strong> Clicar na lixeira e confirmar.</label>
+              <div class="texto-resultado">OS deve sumir da tabela após confirmação.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. WhatsApp -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-whatsapp me-2"></i> 4. Módulo de Comunicação (WhatsApp)
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="wp1">
+              <label class="form-check-label" for="wp1"><strong>Botão Orçamento:</strong> Clicar no ícone do WhatsApp na tabela de OS.</label>
+              <div class="texto-resultado">Deve abrir WhatsApp com mensagem formatada contendo nome, equipamento, defeito e valor.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="wp2">
+              <label class="form-check-label" for="wp2"><strong>Botão Pagamento:</strong> Clicar no ícone de cartão.</label>
+              <div class="texto-resultado">Modal de "Informações de Pagamento" deve abrir.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="wp3">
+              <label class="form-check-label" for="wp3"><strong>Envio de Pagamento:</strong> Preencher Chave PIX e clicar em "Enviar via WhatsApp".</label>
+              <div class="texto-resultado">Deve abrir WhatsApp com mensagem profissional de cobrança.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Relatórios e Dashboard -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-graph-up-arrow me-2"></i> 5. Relatórios e Dashboard <span class="badge-novo">Novo</span>
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="rel1">
+              <label class="form-check-label" for="rel1"><strong>Acesso à Página:</strong> Clicar em "Relatórios" no menu.</label>
+              <div class="texto-resultado">Deve abrir <code>relatorios.html</code> com KPIs e gráficos.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="rel2">
+              <label class="form-check-label" for="rel2"><strong>KPIs:</strong> Verificar Total de OS, Faturamento, Clientes e Ticket Médio.</label>
+              <div class="texto-resultado">Valores devem bater com os dados reais do banco.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="rel3">
+              <label class="form-check-label" for="rel3"><strong>Gráficos:</strong> Verificar gráfico de faturamento, status e tipos de equipamento.</label>
+              <div class="texto-resultado">Gráficos devem renderizar corretamente com Chart.js.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="rel4">
+              <label class="form-check-label" for="rel4"><strong>Dicas para Redes Sociais:</strong> Verificar seção de dicas automáticas.</label>
+              <div class="texto-resultado">Deve gerar sugestões de posts baseadas nos dados reais.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="rel5">
+              <label class="form-check-label" for="rel5"><strong>Copiar Dica:</strong> Clicar em "Copiar texto" em uma dica.</label>
+              <div class="texto-resultado">Texto deve ser copiado para a área de transferência.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="rel6">
+              <label class="form-check-label" for="rel6"><strong>Exportar Relatório:</strong> Clicar em "Exportar".</label>
+              <div class="texto-resultado">Deve baixar arquivo .txt com resumo das métricas.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Financeiro -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-cash-coin me-2"></i> 6. Controle Financeiro <span class="badge-novo">Novo</span>
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="fin1">
+              <label class="form-check-label" for="fin1"><strong>Acesso à Página:</strong> Clicar em "Financeiro" no menu.</label>
+              <div class="texto-resultado">Deve abrir <code>financeiro.html</code> com KPIs financeiros.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="fin2">
+              <label class="form-check-label" for="fin2"><strong>KPIs Financeiros:</strong> Verificar Receitas, Despesas, Lucro e Pendente.</label>
+              <div class="texto-resultado">Valores devem ser calculados corretamente das OS e transações.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="fin3">
+              <label class="form-check-label" for="fin3"><strong>Nova Transação:</strong> Clicar em "Nova Transação" e preencher formulário.</label>
+              <div class="texto-resultado">Deve salvar transação manual (receita ou despesa).</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="fin4">
+              <label class="form-check-label" for="fin4"><strong>Gráfico de Fluxo de Caixa:</strong> Verificar gráfico de receitas vs despesas.</label>
+              <div class="texto-resultado">Gráfico deve mostrar barras verdes (receitas) e vermelhas (despesas).</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="fin5">
+              <label class="form-check-label" for="fin5"><strong>OS Pendentes:</strong> Verificar lista de OS ainda não pagas.</label>
+              <div class="texto-resultado">Deve mostrar OS com status diferente de Concluído/Entregue.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="fin6">
+              <label class="form-check-label" for="fin6"><strong>Projeção Mensal:</strong> Verificar média diária e projeção de 30 dias.</label>
+              <div class="texto-resultado">Valores devem ser calculados automaticamente.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Backup -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-database me-2"></i> 7. Backup e Exportação <span class="badge-novo">Novo</span>
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="bkp1">
+              <label class="form-check-label" for="bkp1"><strong>Acesso à Página:</strong> Clicar em "Backup" no menu.</label>
+              <div class="texto-resultado">Deve abrir <code>backup.html</code> com opções de exportação.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="bkp2">
+              <label class="form-check-label" for="bkp2"><strong>Backup Completo:</strong> Clicar em "Baixar Backup Completo".</label>
+              <div class="texto-resultado">Deve baixar arquivo JSON com todos os dados (clientes, OS, transações).</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="bkp3">
+              <label class="form-check-label" for="bkp3"><strong>Exportar Apenas Clientes:</strong> Clicar em "Exportar Clientes".</label>
+              <div class="texto-resultado">Deve baixar JSON apenas com dados de clientes.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="bkp4">
+              <label class="form-check-label" for="bkp4"><strong>Exportar Apenas OS:</strong> Clicar em "Exportar OS".</label>
+              <div class="texto-resultado">Deve baixar JSON apenas com ordens de serviço.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Notificações -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-bell me-2"></i> 8. Notificações e Alertas <span class="badge-novo">Novo</span>
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="not1">
+              <label class="form-check-label" for="not1"><strong>Alerta de OS Pendentes:</strong> Criar uma OS e deixar pendente por mais de 7 dias (ou simular).</label>
+              <div class="texto-resultado">Deve aparecer alerta vermelho no topo do <code>index.html</code> avisando sobre OS antigas.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="not2">
+              <label class="form-check-label" for="not2"><strong>Ver OS Pendentes:</strong> Clicar em "Ver OS Pendentes" no alerta.</label>
+              <div class="texto-resultado">Deve mostrar lista de OS pendentes com dias e valores.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Navegação e UX -->
+        <div class="card card-checklist">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-signpost-2 me-2"></i> 9. Navegação e Responsividade
+          </div>
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav1">
+              <label class="form-check-label" for="nav1"><strong>Botão Voltar (Checklist):</strong> Clicar em "Voltar para o Sistema".</label>
+              <div class="texto-resultado">Deve retornar ao <code>index.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav2">
+              <label class="form-check-label" for="nav2"><strong>Botão Voltar (Clientes):</strong> Clicar em "Voltar para o Sistema" na página de clientes.</label>
+              <div class="texto-resultado">Deve retornar ao <code>index.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav3">
+              <label class="form-check-label" for="nav3"><strong>Botão Voltar (OS):</strong> Clicar em "Voltar para o Sistema" na página de OS.</label>
+              <div class="texto-resultado">Deve retornar ao <code>index.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav4">
+              <label class="form-check-label" for="nav4"><strong>Botão Voltar (Relatórios):</strong> Clicar em "Voltar para o Sistema" na página de relatórios.</label>
+              <div class="texto-resultado">Deve retornar ao <code>index.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav5">
+              <label class="form-check-label" for="nav5"><strong>Botão Voltar (Financeiro):</strong> Clicar em "Voltar para o Sistema" na página financeira.</label>
+              <div class="texto-resultado">Deve retornar ao <code>index.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav6">
+              <label class="form-check-label" for="nav6"><strong>Botão Voltar (Backup):</strong> Clicar em "Voltar para o Sistema" na página de backup.</label>
+              <div class="texto-resultado">Deve retornar ao <code>index.html</code>.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav7">
+              <label class="form-check-label" for="nav7"><strong>Link Checklist na Navbar:</strong> Clicar em "Checklist" no menu superior.</label>
+              <div class="texto-resultado">Deve abrir o checklist em uma nova aba.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav8">
+              <label class="form-check-label" for="nav8"><strong>Responsividade Mobile:</strong> Redimensionar a janela do navegador para tamanho de celular.</label>
+              <div class="texto-resultado">Todas as páginas devem se adaptar bem a telas menores (menu colapsável, cards empilhados).</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input item-teste" type="checkbox" id="nav9">
+              <label class="form-check-label" for="nav9"><strong>Caminhos dos Arquivos:</strong> Verificar se CSS e JS carregam corretamente.</label>
+              <div class="texto-resultado">Pressionar F12 e verificar se não há erros 404 no console. CSS deve estar em <code>css/style.css</code> e JS em <code>js/*.js</code>.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUNA DA DIREITA: IDEIAS -->
+      <div class="col-lg-4">
+        <div class="card card-checklist sticky-top" style="top: 20px; z-index: 100;">
+          <div class="card-header card-header-custom">
+            <i class="bi bi-lightbulb me-2"></i> Novas Ideias & Bugs
+          </div>
+          <div class="card-body">
+            <p class="small text-gray mb-2">Anote aqui ajustes ou novas funcionalidades. Tudo é salvo automaticamente no seu navegador.</p>
+            <textarea id="area-ideias" class="form-control ideias-box"
+              placeholder="Ex: - Adicionar campo para número de série do equipamento&#10;- Criar botão para duplicar OS&#10;- Adicionar fotos do equipamento na OS"></textarea>
+            <div class="d-grid gap-2 mt-3">
+              <button class="btn btn-sm" style="background-color: var(--silver-dark); color: #ff6666; border: 1px solid #ff6666;" onclick="limparTudo()">
+                <i class="bi bi-trash me-1"></i> Limpar Checklist e Anotações
+              </button>
+            </div>
+            <div class="mt-3 p-2 rounded small text-gray" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+              <i class="bi bi-info-circle me-1"></i>
+              <strong>Dica:</strong> Pressione <code>F12</code> para abrir o Console do Navegador e ver erros detalhados.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'checklist_juliomdi_sistema';
+    document.addEventListener('DOMContentLoaded', () => { carregarEstado(); atualizarProgresso(); });
+    document.querySelectorAll('.item-teste').forEach(checkbox => {
+      checkbox.addEventListener('change', () => { salvarEstado(); atualizarProgresso(); });
+    });
+    document.getElementById('area-ideias').addEventListener('input', salvarEstado);
+
+    function salvarEstado() {
+      const estado = {};
+      document.querySelectorAll('.item-teste').forEach(cb => { estado[cb.id] = cb.checked; });
+      estado.ideias = document.getElementById('area-ideias').value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    }
+
+    function carregarEstado() {
+      const salvo = localStorage.getItem(STORAGE_KEY);
+      if (salvo) {
+        const estado = JSON.parse(salvo);
+        document.querySelectorAll('.item-teste').forEach(cb => { if (estado[cb.id] !== undefined) cb.checked = estado[cb.id]; });
+        if (estado.ideias) document.getElementById('area-ideias').value = estado.ideias;
+      }
+    }
+
+    function atualizarProgresso() {
+      const total = document.querySelectorAll('.item-teste').length;
+      const marcados = document.querySelectorAll('.item-teste:checked').length;
+      const porcentagem = total === 0 ? 0 : Math.round((marcados / total) * 100);
+      document.getElementById('barra-progresso').style.width = porcentagem + '%';
+      document.getElementById('barra-progresso').textContent = porcentagem + '%';
+      document.getElementById('progresso-texto').textContent = porcentagem + '% Concluído';
+      if (porcentagem === 100) {
+        document.getElementById('barra-progresso').style.backgroundColor = '#66ff99';
+      } else {
+        document.getElementById('barra-progresso').style.backgroundColor = 'var(--silver-base)';
+      }
+    }
+
+    function limparTudo() {
+      if (confirm('Tem certeza que deseja desmarcar todos os testes e apagar suas anotações?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        document.querySelectorAll('.item-teste').forEach(cb => cb.checked = false);
+        document.getElementById('area-ideias').value = '';
+        atualizarProgresso();
+      }
+    }
+  </script>
+</body>
+</html>

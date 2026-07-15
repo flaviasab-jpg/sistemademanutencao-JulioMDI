@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda e FAQ | Sistema de Manutenção - JulioMDI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+       <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e0e0e0'><path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/></svg>"> <style>
+        .btn-voltar {
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            border: 1px solid var(--silver-light);
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .btn-voltar:hover {
+            background: linear-gradient(145deg, var(--silver-light), var(--silver-base));
+            color: white;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+        .faq-card {
+            background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        .faq-header:hover {
+            background-color: var(--bg-secondary);
+        }
+        .faq-header h5 {
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .faq-header i {
+            color: var(--silver-light);
+            transition: transform 0.3s;
+        }
+        .faq-header.active i {
+            transform: rotate(180deg);
+        }
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: var(--bg-secondary);
+        }
+        .faq-body.show {
+            max-height: 500px;
+        }
+        .faq-content {
+            padding: 20px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .faq-content code {
+            background-color: var(--bg-primary);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            color: var(--silver-highlight);
+        }
+        .tutorial-step {
+            display: flex;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--bg-secondary);
+            border-radius: 6px;
+            border-left: 4px solid var(--silver-light);
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--silver-base), var(--silver-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            margin-right: 15px;
+            flex-shrink: 0;
+            border: 1px solid var(--silver-light);
+        }
+        .step-content h6 {
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .step-content p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+        .search-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px 15px 12px 45px;
+            border-radius: 6px;
+            width: 100%;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--silver-light);
+            box-shadow: 0 0 0 0.2rem rgba(110, 110, 110, 0.25);
+        }
+        .search-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+        .toc-item {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+        }
+        .toc-item:hover {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .toc-item i {
+            margin-right: 8px;
+            color: var(--silver-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid py-3 bg-black-custom border-bottom border-gray">
+        <div class="container">
+            <a href="index.html" class="btn-voltar">
+                <i class="bi bi-arrow-left me-2"></i>Voltar para o Sistema
+            </a>
+            <h2 class="mt-3 mb-0 text-white">
+                <i class="bi bi-question-circle me-2"></i>Central de Ajuda e FAQ
+            </h2>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="row">
+            <!-- Coluna Esquerda: Conteúdo -->
+            <div class="col-lg-8">
+
+                <!-- Busca -->
+                <div class="search-container">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="search-box" id="buscaFAQ" placeholder="Buscar na ajuda..." oninput="filtrarFAQ()">
+                </div>
+
+                <!-- Tutorial Rápido -->
+                <div class="faq-card">
+                    <div class="faq-header" onclick="toggleFAQ(this)">
+                        <h5><i class="bi bi-play-circle me-2"></i>Tutorial Rápido: Primeiros Passos</h5>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="faq-body">
+                        <div class="faq-content">
+                            <div class="tutorial-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h6>Cadastre seu primeiro cliente</h6>
+                                    <p>Vá para a página inicial e preencha o formulário "Novo Cliente" com nome, telefone e e-mail. Clique em "Cadastrar Cliente".</p>
+                                </div>
+                            </div>
+                            <div class="tutorial-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h6>Abra uma Ordem de Serviço</h6>
+                                    <p>No formulário "Nova Ordem de Serviço", selecione o cliente, tipo de equipamento, marque/modelo e descreva o defeito. Clique em "Abrir Ordem de Serviço".</p>
+                                </div>
+                            </div>
+                            <div class="tutorial-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h6>Envie o orçamento via WhatsApp</h6>
+                                    <p>Na tabela de "Ordens Recentes", clique no ícone verde do WhatsApp para enviar o orçamento automaticamente ao cliente.</p>
+                                </div>
+                            </div>
+                            <div class="tutorial-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h6>Acompanhe o status</h6>
+                                    <p>Edite a OS para atualizar o status (Em Reparo, Aguardando Peça, Concluído, Entregue). O sistema calcula automaticamente seu faturamento.</p>
+                                </div>
+                            </div>
+                            <div class="tutorial-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h6>Envie a cobrança</h6>
+                                    <p>Quando concluir, clique no ícone de cartão para enviar as informações de pagamento (PIX, dados bancários) via WhatsApp.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <h4 class="text-white mb-3 mt-4"><i class="bi bi-chat-dots me-2"></i>Perguntas Frequentes</h4>
+
+                <div class="faq-item" data-categoria="geral">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-question-circle me-2"></i>Como faço login no sistema?</h5>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Acesse a página <code>login.html</code> e digite seu e-mail e senha cadastrados no Supabase. Se for a primeira vez, use as credenciais que você criou em <strong>Authentication > Users</strong> no painel do Supabase.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-categoria="clientes">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-people me-2"></i>Como editar ou excluir um cliente?</h5>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Na página inicial ou em <code>clientes.html</code>, clique no ícone de lápis (editar) ou lixeira (excluir) na tabela de clientes. <strong>Atenção:</strong> Ao excluir um cliente, todas as OS vinculadas também serão removidas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-categoria="os">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-clipboard-data me-2"></i>Como mudar o status de uma OS?</h5>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Clique no ícone de lápis na tabela de OS. No modal de edição, altere o campo "Status" para: <code>Aguardando</code>, <code>Em Reparo</code>, <code>Aguardando Peça</code>, <code>Concluído</code> ou <code>Entregue</code>. Salve as alterações.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-categoria="os">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-file-pdf me-2"></i>Como exportar uma OS para PDF?</h5>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Na página <code>ordemservico.html</code>, clique no ícone de olho para ver os detalhes da OS. No modal, clique no botão <strong>"PDF"</strong> (vermelho). Uma nova janela abrirá com o layout profissional pronto para imprimir ou salvar como PDF.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-categoria="whatsapp">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-whatsapp me-2"></i>O WhatsApp não está abrindo. O que fazer?</h5>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Verifique se o telefone do cliente está no formato correto: apenas números, com DDD (ex: <code>11999998888</code>). O sistema adiciona automaticamente o código do Brasil (55). Se estiver no computador, o WhatsApp Web deve estar logado no navegador.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-categoria="financeiro">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-cash-coin me-2"></i>Como registrar despesas manuais?</h5>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Na página <code>financeiro.html</code>, clique em <strong>"Nova Transação"</strong>. Preencha o tipo (Receita ou Despesa), categoria, descrição, valor e data. Isso permite registrar custos como energia, internet, peças compradas, etc.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-categoria="backup">
+                    <div class="faq-card">
+                        <div class="faq-header" onclick="toggleFAQ(this)">
+                            <h5><i class="bi bi-database me-2"></i>Como fazer backup dos dados?</h5>
+                            <i class="bi bi-chevron-down
